@@ -1,0 +1,76 @@
+import math
+
+orders = [] locations = set()
+
+def add_order():
+order_id = input("Enter Order ID: ") px = int(input("Pickup X: "))
+py = int(input("Pickup Y: ")) dx = int(input("Drop X: "))
+dy = int(input("Drop Y: "))
+weight = float(input("Enter Weight: "))
+
+order = (order_id, (px, py), (dx, dy), weight) orders.append(order)
+
+locations.add((px, py)) locations.add((dx, dy))
+
+print("Order Added")
+
+
+def view_orders():
+if len(orders) == 0: print("No orders")
+else:
+for o in orders: print(o)
+
+
+def search_order():
+x = int(input("Enter Pickup X: ")) y = int(input("Enter Pickup Y: "))
+found = False for o in orders:
+if o[1] == (x, y):
+print("Order Found:", o) found = True
+
+if not found:
+print("No Order Found")
+ 
+def calculate_distance(p1, p2): x1, y1 = p1
+x2, y2 = p2
+return math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
+
+
+def optimize_route(): if len(orders) == 0:
+print("No orders available") return
+
+for o in orders:
+dist = calculate_distance(o[1], o[2]) print("Order:", o[0], "Distance:", dist)
+
+class Vehicle:
+def  init (self, vid, capacity): self.vid = vid
+self.capacity = capacity
+
+def display(self): print("Vehicle ID:", self.vid)
+print("Capacity:", self.capacity)
+
+
+def vehicle_info():
+v = Vehicle("V101", 500) v.display()
+
+
+# -------- MAIN MENU	#
+
+while True:
+
+print("\n--- Transport Logistics System	")
+print("1 Add Order") print("2 View Orders") print("3 Search Order") print("4 Optimize Route") print("5 Vehicle Info") print("6 Exit")
+ch = input("Enter choice: ") if ch == "1":
+add_order()
+
+elif ch == "2": view_orders()
+ 
+elif ch == "3": search_order()
+
+elif ch == "4": optimize_route()
+
+elif ch == "5": vehicle_info()
+
+elif ch == "6": break
+
+else:
+print("Invalid choice")
